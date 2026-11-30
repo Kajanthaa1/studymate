@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Tutor — Live classroom</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsxgraph@1.9.2/distrib/jsxgraph.css">
+<link rel="stylesheet" href="/static/styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/jsxgraph@1.9.2/distrib/jsxgraphcore.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script defer src="/static/app.js"></script></head>
+<body><header class="top"><div><h1>Study<span>Mate</span></h1><p>Ask anything. Understand it step by step.</p></div><div class="lang"><button id="english" class="active">English</button><button id="tamil">தமிழ்</button></div></header>
+<main>
+<section id="start" class="start card"><div class="eyebrow">YOUR PERSONAL AI TUTOR</div><h2>What would you like to understand?</h2>
+<div class="entry"><textarea id="question" rows="3" placeholder="Type any question…"></textarea><div class="entry-tools"><label class="upload">📷 Photo question<input id="photo" type="file" accept="image/*" hidden></label><button id="speakQuestion" class="light">🎙 Speak</button><button id="startLesson" class="primary">Start lesson →</button></div></div>
+<div id="reviewWrap" hidden><label for="recognized">Review or edit your recognized question</label><textarea id="recognized" rows="2"></textarea></div>
+<div class="chips"><span>TRY A DEMO</span><button class="chip">Solve 2x + 6 = 14 and show it on a graph</button><button class="chip">Explain photosynthesis simply</button><button class="chip">What is standard deviation?</button></div><p id="startStatus" class="status" aria-live="polite"></p></section>
+<section id="lesson" hidden>
+<div class="lesson-head card"><div><div class="eyebrow">CURRENT LESSON</div><h2 id="lessonQuestion"></h2></div><div class="head-meta"><span id="verified" class="verify">Not yet verified</span><span id="state" class="state">Reading</span></div></div>
+<div class="workspace">
+<aside class="steps card"><h3>Lesson steps</h3><ol id="stepList"></ol><button id="backStart" class="light full">← New question</button></aside>
+<section class="board card"><div class="board-title"><div><span class="eyebrow">WHITEBOARD</span><h3 id="boardHeading">Ready when you are</h3></div><button id="overlayToggle" class="light">✎ Draw on board</button></div>
+<div id="whiteboard" class="whiteboard"><p class="placeholder">Your teacher will reveal each idea here.</p></div>
+<canvas id="drawLayer"></canvas><div class="drawtools" id="drawTools" hidden><button data-tool="pen" class="active">Pen</button><button data-tool="eraser">Eraser</button><button id="clearDraw">Clear</button></div>
+<div class="controls"><button id="play" class="primary">▶ Play</button><button id="pause" class="light">Ⅱ Pause</button><button id="back" class="light">← Back</button><button id="next" class="light">Next →</button><button id="replay" class="light">↻ Replay step</button><label class="speed">Speed <select id="speed"><option>.75</option><option selected>1</option><option>1.25</option><option>1.5</option></select>x</label></div>
+</section>
+<aside class="teacher card"><div class="teacher-title"><div class="avatar" id="avatar">✦</div><div><b>Your tutor</b><small id="teacherState">Ready to teach</small></div></div>
+<div id="captions" class="captions" aria-live="polite">Live captions will appear here.</div>
+<h3>Ask your teacher</h3><div id="chat" class="chat"></div><div class="quick"><button id="lost" class="light">I'm lost on this step</button><button id="similar" class="light">Show a similar example</button></div>
+<div class="ask"><input id="askText" placeholder="Ask a question…" autocomplete="off"><button id="sendAsk" class="primary">Send</button></div>
+<div class="voice-controls"><button id="holdTalk" class="light">🎙 Hold to Talk</button><button id="liveMic" class="light">● Live Mic</button><span id="micStatus">Mic off</span></div>
+<label class="upload inline">📷 Ask with a photo<input id="lessonPhoto" type="file" accept="image/*" hidden></label></aside>
+</div></section></main><footer>Made for learning · Free-tier friendly · No account required</footer></body></html>
